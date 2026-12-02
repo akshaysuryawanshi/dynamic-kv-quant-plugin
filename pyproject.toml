@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dynamic-kv-plugin"
+version = "0.1.0"
+description = "Live KV-cache representation conversion for vLLM"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = ["Development Status :: 3 - Alpha"]
+requires-python = ">=3.11,<3.12"
+dependencies = ["vllm>=0.32.0,<=0.33.0"]
+
+[project.optional-dependencies]
+runtime032 = [
+  "vllm==0.32.0", "torch==2.13.0", "triton==3.7.1",
+  "transformers==5.19.0", "cuda-bindings==13.4.4",
+  "fastapi==0.136.3", "pydantic==2.14.1",
+]
+runtime033 = [
+  "vllm==0.33.0", "torch==2.14.0", "triton==3.8.0",
+  "transformers==5.20.2", "cuda-bindings==13.4.4",
+  "fastapi==0.136.3", "pydantic==2.14.2",
+]
+
+[project.entry-points."vllm.general_plugins"]
+dynamic_kv = "dynamic_kv_plugin.plugin:register"
+
+[project.entry-points."vllm.endpoint_plugins"]
+dynamic_kv_api = "dynamic_kv_plugin.endpoints:DynamicKVEndpoints"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dynamic_kv_plugin = ["compatibility*.json"]
